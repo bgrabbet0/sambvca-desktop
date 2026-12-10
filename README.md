@@ -102,6 +102,24 @@ negative Z in **Settings** when that group defines the Z-axis. Choose the same
 XZ-plane reference and exclusions as the reference figure. The top surface
 then shows the first occupied height seen from the substrate side.
 
+### Launch the GUI from Python
+
+On Windows, open PowerShell in the repository folder and use 64-bit Python
+3.13 with Tk. Install the GUI dependencies and launch the app.
+
+```powershell
+python -m pip install numpy matplotlib==3.10.9
+python .\sambvca_desktop.py
+```
+
+Place `sambvca21.exe` next to `sambvca_desktop.py` so the app can run calculations.
+You can copy the engine from an existing SambVca Desktop installation. To
+build it from the bundled source, run this command with `gfortran` on PATH.
+
+```powershell
+gfortran -O2 -static -o sambvca21.exe test/sambvca21.f
+```
+
 ### Rebuild the desktop installer
 
 On 64-bit Windows, use 64-bit Python 3.13 with Tk, cx-Freeze 8.7.4 and a
