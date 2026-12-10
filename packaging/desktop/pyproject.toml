@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sambvca-desktop"
+dynamic = ["version"]
+description = "Local GUI for SambVca buried-volume calculations and steric maps"
+requires-python = ">=3.13"
+dependencies = ["numpy", "matplotlib==3.10.9"]
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+readme = "README.md"
+
+[project.scripts]
+sambvca-desktop = "sambvca_desktop:main"
+
+[tool.setuptools]
+packages = ["py2sambvca", "py2sambvca.radii_tables", "sambvca_desktop_data"]
+py-modules = ["desktop_calculation", "desktop_version", "map_labels", "molecular_view", "sambvca_desktop", "steric_map"]
+
+[tool.setuptools.dynamic]
+version = {attr = "desktop_version.VERSION"}
+
+[tool.setuptools.package-data]
+sambvca_desktop_data = ["sambvca21.exe", "sambvca21.x", "sambvca21.f", "MeDuPhos.xyz", "steric-map-tutorial.txt"]

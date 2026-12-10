@@ -16,9 +16,9 @@
   <img alt="Test Status" src="https://github.com/JacksonBurns/py2sambvca/actions/workflows/run_tests.yml/badge.svg?branch=main&event=schedule">
 </p>
 
-## SambVca Desktop 1.0.0
+## SambVca Desktop 1.1.0
 
-Double-click `dist/SambVca-Desktop-1.0.0-win64.msi` and follow the installer.
+Double-click `dist/SambVca-Desktop-1.1.0-win64.msi` and follow the installer.
 Open **SambVca Desktop** from the Start menu. The installer includes Python,
 Tk and the SambVca 2.1 calculator. Calculations run locally and work offline.
 The installation folder includes a standalone tutorial in `steric-map-tutorial.txt`.
@@ -101,6 +101,32 @@ For another ligand, place its coordinating atom or donor midpoint toward
 negative Z in **Settings** when that group defines the Z-axis. Choose the same
 XZ-plane reference and exclusions as the reference figure. The top surface
 then shows the first occupied height seen from the substrate side.
+
+### Launch with uv
+
+Download the desktop wheel for your platform and run this command from the
+folder where you saved it. Use the actual name of the downloaded wheel.
+
+```sh
+uvx --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-win_amd64.whl sambvca-desktop
+```
+
+The wheel includes the native SambVca engine, the MeDuPhos example, and the
+tutorial. uv supplies the Python dependencies. Use Python with Tk in a
+graphical desktop session. If your installed Python lacks Tk, try adding
+`--managed-python` to the command.
+
+The build targets are 64-bit Windows, macOS 15 or later on Apple silicon and
+Intel, and 64-bit Linux on x86-64. To build a wheel for the current host,
+install GNU Fortran and run this command from the repository folder.
+
+```sh
+uv run --python 3.13 python packaging/desktop/build_wheel.py
+```
+
+The `Verify Desktop Release` workflow installs each wheel in a fresh
+environment, checks the uv launcher, and runs the MeDuPhos calculation and
+PNG export before making the packages available as workflow artifacts.
 
 ### Launch the GUI from Python
 

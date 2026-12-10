@@ -6,7 +6,7 @@ from pathlib import Path
 from cx_Freeze import Executable, setup
 
 
-VERSION = "1.0.0"
+from desktop_version import VERSION
 ROOT = Path(__file__).resolve().parent
 ENGINE = ROOT / "sambvca21.exe"
 subprocess.run(
@@ -30,6 +30,7 @@ setup(
                 ("steric-map-tutorial.txt", "steric-map-tutorial.txt"),
                 ("test/sambvca21.f", "source/test/sambvca21.f"),
                 ("desktop_calculation.py", "source/desktop_calculation.py"),
+                ("desktop_version.py", "source/desktop_version.py"),
                 ("sambvca_desktop.py", "source/sambvca_desktop.py"),
                 ("molecular_view.py", "source/molecular_view.py"),
                 ("map_labels.py", "source/map_labels.py"),

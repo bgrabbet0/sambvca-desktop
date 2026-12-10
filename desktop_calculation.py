@@ -15,8 +15,14 @@ from py2sambvca.radii_tables import table_lookup
 
 FROZEN = getattr(sys, "frozen", False)
 ROOT = Path(sys.executable if FROZEN else __file__).resolve().parent
-ENGINE = ROOT / ("sambvca21.exe" if os.name == "nt" else "sambvca21.x")
-EXAMPLE = ROOT / ("examples/MeDuPhos.xyz" if FROZEN else "test/data/MeDuPhos.xyz")
+ENGINE_NAME = "sambvca21.exe" if os.name == "nt" else "sambvca21.x"
+WHEEL_DATA = ROOT / "sambvca_desktop_data"
+if not FROZEN and WHEEL_DATA.is_dir():
+    ENGINE = WHEEL_DATA / ENGINE_NAME
+    EXAMPLE = WHEEL_DATA / "MeDuPhos.xyz"
+else:
+    ENGINE = ROOT / ENGINE_NAME
+    EXAMPLE = ROOT / ("examples/MeDuPhos.xyz" if FROZEN else "test/data/MeDuPhos.xyz")
 ROLES = ("Sphere center", "Z-axis", "XZ-plane", "Exclude from volume")
 
 

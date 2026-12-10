@@ -1,0 +1,69 @@
+name: Verify Desktop Release
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/desktop_release.yml"
+      - "packaging/desktop/**"
+      - "*.py"
+      - "py2sambvca/**"
+      - "test/sambvca21.f"
+      - "test/data/MeDuPhos.xyz"
+      - "steric-map-tutorial.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.os }} packaged GUI
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15, macos-15-intel, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      UV_MANAGED_PYTHON: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+      - uses: fortran-lang/setup-fortran@v1
+        with:
+          compiler: gcc
+      - name: Install Linux GUI test dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libx11-6 libxext6 libxrender1 libxft2 libfontconfig1
+      - name: Build native wheel
+        run: uv run --python 3.13 --no-project python packaging/desktop/build_wheel.py
+      - name: Verify uv launcher
+        run: uvx --python 3.13 --from "$(ls dist/sambvca_desktop-*.whl)" sambvca-desktop --version
+      - name: Install wheel and test the MeDuPhos workflow
+        run: |
+          uv venv --python 3.13 .desktop-check
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            python=.desktop-check/Scripts/python.exe
+          else
+            python=.desktop-check/bin/python
+          fi
+          uv pip install --python "$python" dist/sambvca_desktop-*.whl
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run -a "$python" -I packaging/desktop/check_wheel.py
+          else
+            "$python" -I packaging/desktop/check_wheel.py
+          fi
+      - name: Build Windows MSI
+        if: runner.os == 'Windows'
+        run: |
+          uv run --python 3.13 --no-project --with cx-Freeze==8.7.4 --with numpy --with matplotlib==3.10.9 python build_desktop.py bdist_msi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sambvca-desktop-${{ matrix.os }}
+          path: |
+            dist/sambvca_desktop-*.whl
+            dist/SambVca-Desktop-*.msi
+          if-no-files-found: error
