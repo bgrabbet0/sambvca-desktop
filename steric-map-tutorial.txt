@@ -1,0 +1,103 @@
+SambVca Desktop
+How to generate a steric map
+
+1. Open a structure
+
+   In Structure, click Open XYZ… and select a single-frame XYZ file with
+   coordinates in ångströms (Å). Drag to rotate the molecule and scroll to
+   zoom. Hover over an atom to see its element and XYZ number.
+
+   Under Orientation, select a role and click an atom to assign it.
+   Ctrl-click to add or remove atoms from that role. You can also type atom
+   numbers directly. An orientation role with several atoms uses the
+   arithmetic mean of their coordinates.
+
+2. Place the sphere center
+
+   For a metal-centered ligand map, assign the metal atom to Sphere center.
+   Start with Displacement set to 0.0 Å so the sphere is centered on that atom.
+   The center defines where the volume is measured. You can use the metal as
+   the center and also exclude it from the volume in step 6.
+
+3. Align the Z-axis
+
+   For a ligand with one donor atom, select that atom for Z-axis. For a ligand
+   with two coordinating atoms, select both to use their midpoint. Make sure
+   the selected point is distinct from the sphere center.
+
+   To view the ligand from the side a substrate would approach, clear
+   Orient along positive Z in Settings when your Z-axis reference points
+   into the ligand. This puts that reference toward negative Z so you can
+   use Top surface to look at the pocket from positive Z. If reproducing a
+   published calculation, use its reference atoms and Z direction.
+
+4. Set the XZ-plane
+
+   Select an atom or group whose center lies off the Z-axis. This sets the
+   horizontal direction of the map. For a bidentate ligand aligned through
+   the donor midpoint, one of the two donors is often a suitable choice.
+   For a monodentate ligand, choose an off-axis atom on the ligand.
+
+   Click Look down Z to check the frame. Positive X points right and
+   positive Y points up. For comparisons, use corresponding atoms and the
+   same Z direction so a rotation does not swap quadrant positions.
+
+5. Place a dummy atom when you want to reuse a midpoint or centroid
+
+   For the midpoint of ethylene, select its two carbon atoms. For a ring
+   centroid, select the ring atoms. In Orientation, choose Sphere center,
+   Z-axis or XZ-plane, assign the defining atoms, then click
+   Place centroid dummy. The purple X marker becomes the reference for that
+   role and can be selected again. Each defining atom has equal weight.
+
+   Selecting several atoms directly in a role gives the same centroid.
+   Use a dummy when you want to see or reuse that point. Click
+   Edit / remove… to change its defining atoms or remove it. Centroid
+   dummies contribute no buried volume.
+
+6. Decide which atoms contribute and check Settings
+
+   For a ligand-only map, keep the ligand atoms and put the metal and any
+   other atoms outside the ligand of interest in Exclude from volume.
+   This can include counterions, solvent and ancillary ligands. If the
+   aim is to map a pocket formed by several ligands, keep all ligands
+   that form that pocket. Excluded atoms can still serve as orientation
+   references or be shown as overlays.
+
+   To follow the MeDuPhos literature settings, use a 3.5 Å sphere radius,
+   0.10 Å mesh spacing, 0.0 Å displacement, Scaled radii (1.17×) and
+   Exclude hydrogen atoms. Keep Calculate top and bottom steric maps
+   enabled. When comparing complexes or reproducing another publication,
+   use the same radius, mesh spacing, radii, displacement and hydrogen
+   convention across the runs.
+
+7. Calculate, read and save the map
+
+   Click Calculate volume and open Steric map. Choose Top surface to view
+   the first occupied height seen from positive Z. Bottom surface shows
+   the first occupied height from negative Z. The colour bar gives signed
+   height in Å. White gaps inside the circle indicate regions with no
+   coloured surface. The corner labels report the buried percentage of
+   each quadrant. The overall percentage is for the full sphere.
+
+   Select Topographic for the Figure 6 colour bands, or use Palette to
+   choose another scheme. To mark atoms, enable Element symbols or
+   Atom spheres. Use Pick in molecule… to choose the atoms. These overlays
+   affect the display. Use Save map PNG… to export the plot and
+   Volumes → Save results ZIP… to keep the numerical results and raw files.
+   Recalculate after changing orientation, exclusions or calculation settings.
+
+Check your first run with the literature example
+
+   Click Literature example to load MeDuPhos (complex 4 in Figure 6).
+   The setup uses Pd (1) as Sphere center, the midpoint of P atoms 2 and 7
+   toward negative Z, and P atom 2 for XZ-plane. Pd (1) and the two
+   chlorides (22 and 23) are excluded, along with H through Settings.
+
+   Click Calculate volume and select Top surface. Expect 47.0% buried
+   volume overall and higher regions in NE and SW. SambVca Desktop reports
+   50.3% in NE and SW and 43.6% in NW and SE. Figure 6 reports the overall
+   value and shows the contour orientation.
+
+   Falivene et al., Organometallics 2016, 35, 2286–2293, Figure 6.
+   https://doi.org/10.1021/acs.organomet.6b00371
