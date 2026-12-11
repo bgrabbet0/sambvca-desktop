@@ -1,10 +1,12 @@
 """Windows desktop interface for SambVca 2.1."""
 
+import argparse
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from desktop_calculation import Calculation, EXAMPLE, ROLES, centroid, grid_settings, group_ids, read_xyz, selections
+from desktop_version import VERSION
 from molecular_view import MolecularView, OVERLAY_COLORS
 from steric_map import StericMap, VIEWER_PICKS, select_map_atoms
 
@@ -26,7 +28,7 @@ def table(parent, columns, widths, height):
 class Desktop:
     def __init__(self, root):
         self.root = root
-        root.title("SambVca Desktop 1.0.0")
+        root.title(f"SambVca Desktop {VERSION}")
         root.geometry("1000x685")
         root.minsize(780, 560)
         root.protocol("WM_DELETE_WINDOW", self.close)
@@ -527,7 +529,14 @@ class Desktop:
         self.root.destroy()
 
 
-if __name__ == "__main__":
+def main():
+    parser = argparse.ArgumentParser(description="Launch SambVca Desktop.")
+    parser.add_argument("--version", action="version", version=f"SambVca Desktop {VERSION}")
+    parser.parse_args()
     root = tk.Tk()
     Desktop(root)
     root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
