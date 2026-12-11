@@ -1,5 +1,6 @@
 """Build the desktop wheel for the current host with uv and GNU Fortran."""
 
+import argparse
 import os
 import platform
 import shutil
@@ -16,6 +17,9 @@ DESKTOP_MODULES = (
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=ROOT / "dist")
+    output = parser.parse_args().out_dir.resolve()
     system = platform.system()
     if system not in ("Windows", "Darwin", "Linux"):
         raise SystemExit(f"Desktop wheels are unavailable on {system}.")
@@ -56,7 +60,7 @@ def main():
                 raise RuntimeError(f"The bundled engine still needs external libraries: {external}")
 
         subprocess.run(
-            ["uv", "build", "--wheel", "--python", sys.executable, "--out-dir", str(ROOT / "dist"), str(project)],
+            ["uv", "build", "--wheel", "--python", sys.executable, "--out-dir", str(output), str(project)],
             check=True, env=env,
         )
 
