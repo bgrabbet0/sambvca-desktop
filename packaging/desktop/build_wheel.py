@@ -26,12 +26,11 @@ def main():
 
     env = os.environ.copy()
     engine_name = "sambvca21.exe" if system == "Windows" else "sambvca21.x"
+    flags = ["-static"] if system == "Windows" else ["-static-libgcc", "-static-libgfortran", "-static-libquadmath"]
     if system == "Darwin":
         # Match the macOS deployment floor on the release runners.
         env["MACOSX_DEPLOYMENT_TARGET"] = "15.0"
-        flags = ["-mmacosx-version-min=15.0", "-static-libgcc", "-static-libgfortran", "-static-libquadmath"]
-    else:
-        flags = ["-static"]
+        flags.append("-mmacosx-version-min=15.0")
 
     work = ROOT / "build"
     work.mkdir(exist_ok=True)
