@@ -18,10 +18,57 @@
 
 ## SambVca Desktop 1.1.0
 
-Double-click `dist/SambVca-Desktop-1.1.0-win64.msi` and follow the installer.
-Open **SambVca Desktop** from the Start menu. The installer includes Python,
-Tk and the SambVca 2.1 calculator. Calculations run locally and work offline.
-The installation folder includes a standalone tutorial in `steric-map-tutorial.txt`.
+### Quick install
+
+Download a package from [SambVca Desktop 1.1.0][desktop-release].
+
+| Platform | Download |
+| --- | --- |
+| Windows x64 | [MSI installer][windows-msi] or [uv wheel][windows-wheel] |
+| macOS 15+ (Apple silicon) | [ARM64 wheel][mac-arm-wheel] |
+| macOS 15+ (Intel) | [x86-64 wheel][mac-intel-wheel] |
+| Linux x86-64 | [Linux wheel][linux-wheel] |
+
+**Windows installer.** Double-click the MSI, follow the installer, then open
+**SambVca Desktop** from the Start menu. The installer includes Python, Tk, and
+the calculator. The tutorial is in the installation folder.
+
+**Launch a wheel with uv.** [Install uv][uv-install], download the wheel for
+your system, and open a terminal in the folder where you saved it. Run the
+matching command below. The wheel includes the native Fortran engine and
+MeDuPhos example. uv sets up Python and the Python dependencies on first launch.
+Use a graphical desktop session.
+
+Windows x64 (PowerShell)
+
+```powershell
+uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-win_amd64.whl sambvca-desktop
+```
+
+macOS 15+ (Terminal). Use the line for your Mac.
+
+```sh
+# Apple silicon
+uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-macosx_15_0_arm64.whl sambvca-desktop
+# Intel
+uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-macosx_15_0_x86_64.whl sambvca-desktop
+```
+
+Linux x86-64 (terminal)
+
+```sh
+uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-linux_x86_64.whl sambvca-desktop
+```
+
+[desktop-release]: https://github.com/bgrabbet0/sambvca-desktop/releases/tag/v1.1.0
+[windows-msi]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/SambVca-Desktop-1.1.0-win64.msi
+[windows-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/sambvca_desktop-1.1.0-py3-none-win_amd64.whl
+[mac-arm-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/sambvca_desktop-1.1.0-py3-none-macosx_15_0_arm64.whl
+[mac-intel-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/sambvca_desktop-1.1.0-py3-none-macosx_15_0_x86_64.whl
+[linux-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/sambvca_desktop-1.1.0-py3-none-linux_x86_64.whl
+[uv-install]: https://docs.astral.sh/uv/getting-started/installation/
+
+### First run
 
 1. Select **Literature example**, then **Calculate volume**. The MeDuPhos complex
    gives **47.0% buried volume** with the published orientation and exclusions.
@@ -102,19 +149,7 @@ negative Z in **Settings** when that group defines the Z-axis. Choose the same
 XZ-plane reference and exclusions as the reference figure. The top surface
 then shows the first occupied height seen from the substrate side.
 
-### Launch with uv
-
-Download the desktop wheel for your platform and run this command from the
-folder where you saved it. Use the actual name of the downloaded wheel.
-
-```sh
-uvx --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-win_amd64.whl sambvca-desktop
-```
-
-The wheel includes the native SambVca engine, the MeDuPhos example, and the
-tutorial. uv supplies the Python dependencies. Use Python with Tk in a
-graphical desktop session. If your installed Python lacks Tk, try adding
-`--managed-python` to the command.
+### Build a wheel from source
 
 The build targets are 64-bit Windows, macOS 15 or later on Apple silicon and
 Intel, and 64-bit Linux on x86-64. To build a wheel for the current host,
