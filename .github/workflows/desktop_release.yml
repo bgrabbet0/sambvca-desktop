@@ -33,6 +33,7 @@ jobs:
       - uses: fortran-lang/setup-fortran@v1
         with:
           compiler: gcc
+          version: ${{ matrix.os == 'macos-15-intel' && '15' || 'latest' }}
       - name: Install Linux GUI test dependencies
         if: runner.os == 'Linux'
         run: |
