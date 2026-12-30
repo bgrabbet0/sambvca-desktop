@@ -1,74 +1,70 @@
-<h1 align="center">py2sambvca</h1> 
-<h3 align="center">Simple thin client to interface python scripts with SambVca catalytic pocket Fortran calculator.</h3>
+# SambVca Desktop
 
-<p align="center">
-  <img alt="py2sambvca logo" src="https://github.com/JacksonBurns/py2sambvca/blob/main/py2sambvca_logo.png">
-</p>
+Open an XYZ structure, choose the orientation in the molecular viewer, and
+calculate buried volumes and steric maps locally. The app includes the
+SambVca Fortran engine and a MeDuPhos example.
 
-<p align="center">
-  <img alt="GitHub Repo Stars" src="https://img.shields.io/github/stars/JacksonBurns/py2sambvca?style=social">
-  <img alt="PyPI - Downloads" src="https://img.shields.io/pypi/dm/py2sambvca">
-  <img alt="Total Downloads" src="https://static.pepy.tech/personalized-badge/py2sambvca?period=total&units=international_system&left_color=grey&right_color=blue&left_text=Downloads">
-  <img alt="PyPI" src="https://img.shields.io/pypi/v/py2sambvca">
-  <img alt="commits since" src="https://img.shields.io/github/commits-since/JacksonBurns/py2sambvca/latest.svg">
-  <img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/py2sambvca">
-  <img alt="PyPI - License" src="https://img.shields.io/pypi/l/py2sambvca">
-  <img alt="Test Status" src="https://github.com/JacksonBurns/py2sambvca/actions/workflows/run_tests.yml/badge.svg?branch=main&event=schedule">
-</p>
+## Quick start
 
-## SambVca Desktop
+[Install uv][uv-install] once. Open a new PowerShell window on Windows or a
+terminal on macOS or Linux, then run
 
-### Quick install
+```sh
+uvx sambvca-desktop
+```
 
-Download a package from [SambVca Desktop 1.1.1][desktop-release].
+On first launch, uv downloads the [desktop app from PyPI][desktop-pypi] and
+its dependencies. It selects the package for your computer automatically.
+Run the same command whenever you want to open the GUI.
+
+Supported systems are Windows x64, macOS 15 or later on Apple silicon or
+Intel, and Linux x86-64 with glibc. Use a graphical desktop session.
+
+**Using Homebrew Python or seeing an `_tkinter` error?**
+
+The GUI needs Python 3.13 or later with Tk. Some Python installations omit
+Tk. If you use Homebrew Python on either type of Mac, start with the command
+below. It tells uv to use its own Python 3.13 build with Tk on any supported
+platform.
+
+```sh
+uvx --managed-python --python 3.13 sambvca-desktop
+```
+
+**Windows installer**
+
+To launch from the Start menu without uv, download
+and run the [Windows x64 installer][windows-msi]. It includes Python, Tk,
+the calculator and a text tutorial in the installation folder.
+
+### Manual downloads
+
+The [1.1.2 release][desktop-release] also includes individual wheels.
 
 | Platform | Download |
 | --- | --- |
-| Windows x64 | [MSI installer][windows-msi] or [uv wheel][windows-wheel] |
+| Windows x64 | [MSI installer][windows-msi] or [wheel][windows-wheel] |
 | macOS 15+ (Apple silicon) | [ARM64 wheel][mac-arm-wheel] |
 | macOS 15+ (Intel) | [x86-64 wheel][mac-intel-wheel] |
-| Linux x86-64 | [Linux wheel][linux-wheel] |
+| Linux x86-64 (glibc) | [manylinux wheel][linux-wheel] |
 
-**Windows installer.** Double-click the MSI, follow the installer, then open
-**SambVca Desktop** from the Start menu. The installer includes Python, Tk, and
-the calculator. The tutorial is in the installation folder.
-
-**Launch a wheel with uv.** [Install uv][uv-install], download the wheel for
-your system, and open a terminal in the folder where you saved it. Run the
-matching command below. The wheel includes the native Fortran engine and
-MeDuPhos example. uv sets up Python and the Python dependencies on first launch.
-Use a graphical desktop session.
-
-Windows x64 (PowerShell)
-
-```powershell
-uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.1-py3-none-win_amd64.whl sambvca-desktop
-```
-
-macOS 15+ (Terminal). Use the line for your Mac.
+To use a downloaded wheel, open a terminal in its folder and replace
+`FILE.whl` with the full filename.
 
 ```sh
-# Apple silicon
-uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.1-py3-none-macosx_15_0_arm64.whl sambvca-desktop
-# Intel
-uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.1-py3-none-macosx_15_0_x86_64.whl sambvca-desktop
+uvx --managed-python --python 3.13 --from ./FILE.whl sambvca-desktop
 ```
 
-Linux x86-64 (terminal)
-
-```sh
-uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.1-py3-none-linux_x86_64.whl sambvca-desktop
-```
-
-[desktop-release]: https://github.com/bgrabbet0/sambvca-desktop/releases/tag/v1.1.1
-[windows-msi]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/SambVca-Desktop-1.1.1-win64.msi
-[windows-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/sambvca_desktop-1.1.1-py3-none-win_amd64.whl
-[mac-arm-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/sambvca_desktop-1.1.1-py3-none-macosx_15_0_arm64.whl
-[mac-intel-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/sambvca_desktop-1.1.1-py3-none-macosx_15_0_x86_64.whl
-[linux-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/sambvca_desktop-1.1.1-py3-none-linux_x86_64.whl
+[desktop-pypi]: https://pypi.org/project/sambvca-desktop/
+[desktop-release]: https://github.com/bgrabbet0/sambvca-desktop/releases/tag/v1.1.2
+[windows-msi]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.2/SambVca-Desktop-1.1.2-win64.msi
+[windows-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.2/sambvca_desktop-1.1.2-py3-none-win_amd64.whl
+[mac-arm-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.2/sambvca_desktop-1.1.2-py3-none-macosx_15_0_arm64.whl
+[mac-intel-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.2/sambvca_desktop-1.1.2-py3-none-macosx_15_0_x86_64.whl
+[linux-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.2/sambvca_desktop-1.1.2-py3-none-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
 [uv-install]: https://docs.astral.sh/uv/getting-started/installation/
 
-### First run
+## First run
 
 1. Select **Literature example**, then **Calculate volume**. The MeDuPhos complex
    gives **47.0% buried volume** with the published orientation and exclusions.
@@ -151,6 +147,8 @@ negative Z in **Settings** when that group defines the Z-axis. Choose the same
 XZ-plane reference and exclusions as the reference figure. The top surface
 then shows the first occupied height seen from the substrate side.
 
+## Desktop development
+
 ### Build a wheel from source
 
 The build targets are 64-bit Windows, macOS 15 or later on Apple silicon and
@@ -165,8 +163,6 @@ The `Verify Desktop Release` workflow builds the Linux wheel with manylinux
 and auditwheel. On each platform it checks the package metadata, tests
 `uvx sambvca-desktop` against local packages, and verifies Jmol colours,
 the MeDuPhos calculation and PNG export in a fresh installation.
-The public PyPI launch command is pending the first upload. For now, use
-the published GitHub downloads above.
 
 ### Preparing a desktop release
 
@@ -178,12 +174,6 @@ installer and four wheels. Review the draft and publish it manually.
 Pull requests and manual workflow runs only build and test the packages.
 
 ### Publishing the desktop wheels to PyPI
-
-For the first upload, register a pending GitHub publisher in
-[PyPI publishing settings](https://pypi.org/manage/account/publishing/).
-Use project `sambvca-desktop`, owner `bgrabbet0`, repository `sambvca-desktop`,
-workflow `publish-pypi.yml` and environment `pypi`. Keep the GitHub environment
-restricted to release tags with a required reviewer.
 
 Publishing a stable GitHub release starts **Publish SambVca Desktop to PyPI**.
 It checks the four attached wheels against the tagged version and records
@@ -225,6 +215,26 @@ The desktop edition handles parallel and antiparallel axes in the rotation routi
 and keeps quadrant and octant results in independent dictionaries.
 
 ## Python library installation
+
+<p align="center">
+  <img alt="py2sambvca logo" src="https://github.com/JacksonBurns/py2sambvca/blob/main/py2sambvca_logo.png">
+</p>
+
+<p align="center">
+  <img alt="GitHub Repo Stars" src="https://img.shields.io/github/stars/JacksonBurns/py2sambvca?style=social">
+  <img alt="PyPI - Downloads" src="https://img.shields.io/pypi/dm/py2sambvca">
+  <img alt="Total Downloads" src="https://static.pepy.tech/personalized-badge/py2sambvca?period=total&units=international_system&left_color=grey&right_color=blue&left_text=Downloads">
+  <img alt="PyPI" src="https://img.shields.io/pypi/v/py2sambvca">
+  <img alt="commits since" src="https://img.shields.io/github/commits-since/JacksonBurns/py2sambvca/latest.svg">
+  <img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/py2sambvca">
+  <img alt="PyPI - License" src="https://img.shields.io/pypi/l/py2sambvca">
+  <img alt="Test Status" src="https://github.com/JacksonBurns/py2sambvca/actions/workflows/run_tests.yml/badge.svg?branch=main&event=schedule">
+</p>
+
+The desktop app already includes [py2sambvca](https://github.com/JacksonBurns/py2sambvca),
+the Python interface to the SambVca calculator. Follow this section only to
+use the library in your own scripts.
+
 `py2sambvca` is available on PyPI and can be installed like so:
 ```python
 pip install py2sambvca
