@@ -4,6 +4,14 @@ Open an XYZ structure, choose the orientation in the molecular viewer, and
 calculate buried volumes and steric maps locally. The app includes the
 SambVca Fortran engine and a MeDuPhos example.
 
+<p align="center">
+  <a href="docs/screenshots/meduphos-viewer.png"><img src="docs/screenshots/meduphos-viewer.png" width="52%" alt="MeDuPhos in the molecular viewer with Pd1 at the sphere center and P2 and P7 defining the Z-axis"></a>
+  <a href="docs/screenshots/meduphos-top.png"><img src="docs/screenshots/meduphos-top.png" width="45%" alt="MeDuPhos top surface with 50.3% buried volume in the northeast and southwest quadrants and 43.6% in the other two"></a>
+</p>
+
+**MeDuPhos** · [Molecular viewer](docs/screenshots/meduphos-viewer.png) ·
+[Full-resolution steric map](docs/screenshots/meduphos-top.png)
+
 ## Quick start
 
 [Install uv][uv-install] once. Open a new PowerShell window on Windows or a
@@ -69,6 +77,16 @@ uvx --managed-python --python 3.13 --from ./FILE.whl sambvca-desktop
 Select **Literature example** and click **Calculate volume**. The MeDuPhos
 example should give **47.0% buried volume**. Open **Steric map** to see how
 the ligand fills the four quadrants.
+
+To reproduce the fine contours shown here, load **Literature example**,
+change **Settings → Mesh spacing (Å)** from `0.10` to `0.01`, then click
+**Calculate volume**. The finer mesh takes longer to calculate.
+
+![MeDuPhos topographic map with Pd1, P2 and P7 labels and the linked molecular viewer](docs/screenshots/meduphos-linked.png)
+
+To match the labels, enable **Element symbols** and **Linked molecule**,
+enter `Pd, P` in **Atoms (IDs or elements)** and press Enter. Hover over a
+label to highlight the corresponding atom in the molecule.
 
 ### Make a map from your own structure
 
