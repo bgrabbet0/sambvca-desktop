@@ -169,7 +169,7 @@ class DesktopTests(unittest.TestCase):
         app.pick(7, True)
         app.dummy_btn.invoke()
         self.assertEqual(app.roles[1].get(), "52")
-        np.testing.assert_allclose(app.atoms[-1][1:], np.mean([original[i-1][1:] for i in (2,7)], axis=0))
+        np.testing.assert_allclose(app.atoms[-1][1:], np.mean([original[i-1][1:] for i in (2, 7)], axis=0))
         self.assertEqual(app.atom_table.item("52", "values")[1], "X")
         app.active_role.set(3)
         self.assertTrue(app.dummy_btn.instate(["disabled"]))
@@ -196,6 +196,7 @@ class DesktopTests(unittest.TestCase):
         app = Desktop(root)
         root.geometry("+10000+10000")
         self.addCleanup(app.close)
+
         def calculate():
             app.run_btn.invoke()
             deadline = time.monotonic() + 15
@@ -218,6 +219,7 @@ class DesktopTests(unittest.TestCase):
         anchor = label.xy
         box = Text.get_window_extent(label, chart.chart.get_renderer())
         x, y = box.x0 + box.width/2, box.y0 + box.height/2
+
         def mouse(name, px, py, button=None):
             event = MouseEvent(name, chart.chart, px, py, button=button)
             chart.chart.callbacks.process(name, event)
@@ -281,6 +283,7 @@ class DesktopTests(unittest.TestCase):
         viewer.align()
         viewer.show_h.set(False)
         viewer.draw()
+
         def click_atom(atom):
             x, y = np.round(viewer.project(viewer.coords)[atom-1, :2]).astype(int)
             self.assertEqual(viewer.hit(x, y), atom)
@@ -300,6 +303,7 @@ class DesktopTests(unittest.TestCase):
             root.update()
             time.sleep(.02)
         chart = app.map_page
+
         def labels():
             return {t.get_text() for t in chart.figure.axes[0].texts if hasattr(t, "xy")}
         self.assertEqual(labels(), {"Pd1"})
@@ -344,6 +348,7 @@ class DesktopTests(unittest.TestCase):
                         if viewer.hit(*pos[:2]) == i and i not in (1, 5, 22))
             x, y, _ = viewer.project(viewer.coords)[atom-1]
             canvas = viewer.canvas
+
             def click(state=0):
                 for event in ("<ButtonPress-1>", "<ButtonRelease-1>"):
                     canvas.event_generate(event, x=round(x), y=round(y), state=state)
