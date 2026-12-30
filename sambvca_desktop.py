@@ -143,7 +143,7 @@ class Desktop:
         self.undo_btn = ttk.Button(actions, text="Undo", width=8, command=self.undo_picks)
         self.undo_btn.pack(side="left")
         self.clear_btn = ttk.Button(actions, text="Clear picks", width=10,
-                                   command=lambda: self.change_picks((frozenset(), frozenset())))
+                                    command=lambda: self.change_picks((frozenset(), frozenset())))
         self.clear_btn.pack(side="left", padx=3)
         self.view_map_btn = ttk.Button(self.overlay_panel, text="View steric map",
                                        command=lambda: self.tabs.select(self.map_page))
@@ -153,7 +153,7 @@ class Desktop:
 
         self.numbers = []
         for i, (label, default) in enumerate((("Sphere radius (Å)", "3.5"), ("Mesh spacing (Å)", "0.10"),
-                                               ("Displacement (Å)", "0.0"))):
+                                              ("Displacement (Å)", "0.0"))):
             var = tk.StringVar(value=default)
             self.numbers.append(var)
             ttk.Label(settings, text=label).grid(row=i, column=0, sticky="w", pady=5)
@@ -277,12 +277,14 @@ class Desktop:
         ttk.Label(panel, text="Dummy atom").pack(anchor="w")
         choice.pack(fill="x")
         sources = tk.StringVar()
+
         def show_sources(*_):
             sources.set(", ".join(map(str, self.dummy_sources[int(choice.get()[1:])])))
         choice.bind("<<ComboboxSelected>>", show_sources)
         show_sources()
         ttk.Label(panel, text="Defining atom numbers").pack(anchor="w", pady=(8, 0))
         ttk.Entry(panel, textvariable=sources).pack(fill="x")
+
         def apply(remove):
             try:
                 self.revise_dummy(int(choice.get()[1:]), None if remove else sources.get())
@@ -304,6 +306,7 @@ class Desktop:
             dependents = [f"X{i}" for i, ids in definitions.items() if index in ids]
             if dependents:
                 raise ValueError("First edit or remove the dummies that use this point: " + ", ".join(dependents))
+
             def remap(ids):
                 return [i - (i > index) for i in ids if i != index]
             roles = []

@@ -16,7 +16,7 @@
   <img alt="Test Status" src="https://github.com/JacksonBurns/py2sambvca/actions/workflows/run_tests.yml/badge.svg?branch=main&event=schedule">
 </p>
 
-## SambVca Desktop 1.1.1
+## SambVca Desktop
 
 ### Quick install
 
@@ -161,9 +161,12 @@ install GNU Fortran and run this command from the repository folder.
 uv run --python 3.13 python packaging/desktop/build_wheel.py
 ```
 
-The `Verify Desktop Release` workflow installs each wheel in a fresh
-environment, checks the uv launcher, and runs the MeDuPhos calculation and
-PNG export before making the packages available as workflow artifacts.
+The `Verify Desktop Release` workflow builds the Linux wheel with manylinux
+and auditwheel. On each platform it checks the package metadata, tests
+`uvx sambvca-desktop` against local packages, and verifies Jmol colours,
+the MeDuPhos calculation and PNG export in a fresh installation.
+The public PyPI launch command is pending the first upload. For now, use
+the published GitHub downloads above.
 
 ### Preparing a desktop release
 
@@ -173,6 +176,21 @@ and push a matching `vX.Y.Z` tag. The tag is public immediately. After all
 four platforms pass, the workflow creates a GitHub draft with the Windows
 installer and four wheels. Review the draft and publish it manually.
 Pull requests and manual workflow runs only build and test the packages.
+
+### Publishing the desktop wheels to PyPI
+
+For the first upload, register a pending GitHub publisher in
+[PyPI publishing settings](https://pypi.org/manage/account/publishing/).
+Use project `sambvca-desktop`, owner `bgrabbet0`, repository `sambvca-desktop`,
+workflow `publish-pypi.yml` and environment `pypi`. Keep the GitHub environment
+restricted to release tags with a required reviewer.
+
+Publishing a stable GitHub release starts **Publish SambVca Desktop to PyPI**.
+It checks the four attached wheels against the tagged version and records
+their SHA-256 hashes. Compare them with the tag build's summary, then use
+**Review deployments** in GitHub Actions to approve the `pypi` job when ready.
+Only that job can request a PyPI publishing token. The MSI stays on GitHub.
+Drafts and prereleases do not upload packages.
 
 ### Launch the GUI from Python
 

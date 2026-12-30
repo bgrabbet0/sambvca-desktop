@@ -32,10 +32,18 @@ jobs:
             python-version: "3.7"
         os: [ubuntu-latest, windows-latest, macos-latest]
 
-    runs-on: ${{ matrix.os }}
-    name: ${{ matrix.os }} Python ${{ matrix.python-version }} Subtest
+        # setup-python has x64 builds for 3.8 and 3.9 on Ubuntu 24.04, but not 26.04.
+        include:
+          - os: ubuntu-latest
+            python-version: '3.8'
+            runner: ubuntu-24.04
+          - os: ubuntu-latest
+            python-version: '3.9'
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner || matrix.os }}
+    name: ${{ matrix.runner || matrix.os }} Python ${{ matrix.python-version }} Subtest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
       - name: Link gfortran
         uses: fortran-lang/setup-fortran@v1
       - name: Setup python

@@ -1,5 +1,6 @@
 """Build the desktop wheel for the current host with uv and GNU Fortran."""
 
+import argparse
 import os
 import platform
 import shutil
@@ -16,18 +17,20 @@ DESKTOP_MODULES = (
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=ROOT / "dist")
+    output = parser.parse_args().out_dir.resolve()
     system = platform.system()
     if system not in ("Windows", "Darwin", "Linux"):
         raise SystemExit(f"Desktop wheels are unavailable on {system}.")
 
     env = os.environ.copy()
     engine_name = "sambvca21.exe" if system == "Windows" else "sambvca21.x"
+    flags = ["-static"] if system == "Windows" else ["-static-libgcc", "-static-libgfortran", "-static-libquadmath"]
     if system == "Darwin":
         # Match the macOS deployment floor on the release runners.
         env["MACOSX_DEPLOYMENT_TARGET"] = "15.0"
-        flags = ["-mmacosx-version-min=15.0", "-static-libgcc", "-static-libgfortran", "-static-libquadmath"]
-    else:
-        flags = ["-static"]
+        flags.append("-mmacosx-version-min=15.0")
 
     work = ROOT / "build"
     work.mkdir(exist_ok=True)
@@ -36,9 +39,9 @@ def main():
         data = project / "sambvca_desktop_data"
         data.mkdir()
         (data / "__init__.py").write_text('"""Bundled SambVca engine and example."""\n', encoding="utf-8")
-        for name in ("pyproject.toml", "setup.py"):
+        for name in ("pyproject.toml", "setup.py", "PYPI.md"):
             shutil.copy2(Path(__file__).parent / name, project / name)
-        for name in ("LICENSE", "README.md", *(f"{name}.py" for name in DESKTOP_MODULES)):
+        for name in ("LICENSE", *(f"{name}.py" for name in DESKTOP_MODULES)):
             shutil.copy2(ROOT / name, project / name)
         shutil.copytree(ROOT / "py2sambvca", project / "py2sambvca", ignore=shutil.ignore_patterns("__pycache__"))
         for path in ("test/data/MeDuPhos.xyz", "test/sambvca21.f", "steric-map-tutorial.txt"):
@@ -56,7 +59,7 @@ def main():
                 raise RuntimeError(f"The bundled engine still needs external libraries: {external}")
 
         subprocess.run(
-            ["uv", "build", "--wheel", "--python", sys.executable, "--out-dir", str(ROOT / "dist"), str(project)],
+            ["uv", "build", "--wheel", "--python", sys.executable, "--out-dir", str(output), str(project)],
             check=True, env=env,
         )
 

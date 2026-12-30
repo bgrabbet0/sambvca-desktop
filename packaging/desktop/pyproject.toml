@@ -10,7 +10,11 @@ requires-python = ">=3.13"
 dependencies = ["numpy", "matplotlib==3.10.9"]
 license = "GPL-3.0-only"
 license-files = ["LICENSE"]
-readme = "README.md"
+readme = "PYPI.md"
+
+[project.urls]
+Homepage = "https://github.com/bgrabbet0/sambvca-desktop"
+Issues = "https://github.com/bgrabbet0/sambvca-desktop/issues"
 
 [project.scripts]
 sambvca-desktop = "sambvca_desktop:main"
