@@ -177,6 +177,21 @@ four platforms pass, the workflow creates a GitHub draft with the Windows
 installer and four wheels. Review the draft and publish it manually.
 Pull requests and manual workflow runs only build and test the packages.
 
+### Publishing the desktop wheels to PyPI
+
+For the first upload, register a pending GitHub publisher in
+[PyPI publishing settings](https://pypi.org/manage/account/publishing/).
+Use project `sambvca-desktop`, owner `bgrabbet0`, repository `sambvca-desktop`,
+workflow `publish-pypi.yml` and environment `pypi`. Keep the GitHub environment
+restricted to release tags with a required reviewer.
+
+Publishing a stable GitHub release starts **Publish SambVca Desktop to PyPI**.
+It checks the four attached wheels against the tagged version and records
+their SHA-256 hashes. Compare them with the tag build's summary, then use
+**Review deployments** in GitHub Actions to approve the `pypi` job when ready.
+Only that job can request a PyPI publishing token. The MSI stays on GitHub.
+Drafts and prereleases do not upload packages.
+
 ### Launch the GUI from Python
 
 On Windows, open PowerShell in the repository folder and use 64-bit Python

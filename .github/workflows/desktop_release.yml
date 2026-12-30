@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - ".github/workflows/desktop_release.yml"
+      - ".github/scripts/check_wheels.py"
+      - ".github/workflows/publish-pypi.yml"
       - "packaging/desktop/**"
       - "*.py"
       - "py2sambvca/**"
@@ -113,19 +115,10 @@ jobs:
         run: |
           version=$(python3 -c "from desktop_version import VERSION; print(VERSION)")
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          files=("packages/SambVca-Desktop-$version-win64.msi")
-          for platform in win_amd64 macosx_15_0_arm64 macosx_15_0_x86_64; do
-            files+=("packages/sambvca_desktop-$version-py3-none-$platform.whl")
-          done
-          linux=(packages/sambvca_desktop-"$version"-py3-none-manylinux*_x86_64.whl)
-          [[ ${#linux[@]} == 1 ]]
-          files+=("${linux[0]}")
           all=(packages/*)
           [[ ${#all[@]} == 5 ]]
-          for file in "${files[@]}"; do
-            [[ -s "$file" ]] || { echo "Missing or empty package: $file"; exit 1; }
-            echo "$file"
-          done
+          [[ -s "packages/SambVca-Desktop-$version-win64.msi" ]]
+          python3 .github/scripts/check_wheels.py packages "$version" | tee -a "$GITHUB_STEP_SUMMARY"
 
   draft:
     name: Prepare draft release

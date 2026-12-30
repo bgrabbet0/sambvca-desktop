@@ -1,0 +1,51 @@
+name: Publish SambVca Desktop to PyPI
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency: pypi-${{ github.event.release.tag_name }}
+
+jobs:
+  prepare:
+    if: github.repository == 'bgrabbet0/sambvca-desktop' && !github.event.release.prerelease && !github.event.release.draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check the release tag and download only the published wheels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version=$(python3 -c "from desktop_version import VERSION; print(VERSION)")
+          [[ "$TAG" == "v$version" ]]
+          gh release download "$TAG" --pattern '*.whl' --dir wheels
+          python3 .github/scripts/check_wheels.py wheels "$version" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verified-wheels
+          path: wheels/*.whl
+          if-no-files-found: error
+
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/sambvca-desktop/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verified-wheels
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
