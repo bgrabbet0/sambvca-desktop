@@ -13,7 +13,7 @@ from matplotlib.backend_bases import MouseEvent
 from matplotlib.text import Text
 
 from desktop_calculation import Calculation, EXAMPLE, centroid, orientation_frame, read_xyz, selections
-from molecular_view import infer_bonds
+from molecular_view import MolecularView, infer_bonds
 from sambvca_desktop import Desktop
 from steric_map import HEIGHT_COLORS, PALETTES, surface_grid
 
@@ -102,6 +102,23 @@ class FrameTests(unittest.TestCase):
 
 
 class DesktopTests(unittest.TestCase):
+    def test_jmol_element_colors_in_viewer(self):
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        root.withdraw()
+        viewer = MolecularView(root)
+        viewer.set_atoms([
+            ("Fe", 0.0, 0.0, 0.0),
+            ("Pd", 2.0, 0.0, 0.0),
+            ("Au", 4.0, 0.0, 0.0),
+            ("Pd", 6.0, 0.0, 0.0),
+            ("X", 3.0, 0.0, 0.0),
+        ])
+        for atom_id, expected in enumerate(("#e06633", "#006985", "#ffd123", "#006985", "#702b88"), 1):
+            with self.subTest(atom=atom_id):
+                atom = viewer.canvas.find_withtag(f"atom-{atom_id}")[0]
+                self.assertEqual(viewer.canvas.itemcget(atom, "fill"), expected)
+
     def test_edit_and_remove_centroids(self):
         root = tk.Tk()
         app = Desktop(root)

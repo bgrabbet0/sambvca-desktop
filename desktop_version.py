@@ -1,3 +1,3 @@
 """Version of the desktop distribution."""
 
-VERSION = "1.1.0"
+VERSION = "1.1.2"

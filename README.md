@@ -16,11 +16,11 @@
   <img alt="Test Status" src="https://github.com/JacksonBurns/py2sambvca/actions/workflows/run_tests.yml/badge.svg?branch=main&event=schedule">
 </p>
 
-## SambVca Desktop 1.1.0
+## SambVca Desktop
 
 ### Quick install
 
-Download a package from [SambVca Desktop 1.1.0][desktop-release].
+Download a package from [SambVca Desktop 1.1.1][desktop-release].
 
 | Platform | Download |
 | --- | --- |
@@ -42,30 +42,30 @@ Use a graphical desktop session.
 Windows x64 (PowerShell)
 
 ```powershell
-uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-win_amd64.whl sambvca-desktop
+uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.1-py3-none-win_amd64.whl sambvca-desktop
 ```
 
 macOS 15+ (Terminal). Use the line for your Mac.
 
 ```sh
 # Apple silicon
-uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-macosx_15_0_arm64.whl sambvca-desktop
+uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.1-py3-none-macosx_15_0_arm64.whl sambvca-desktop
 # Intel
-uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-macosx_15_0_x86_64.whl sambvca-desktop
+uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.1-py3-none-macosx_15_0_x86_64.whl sambvca-desktop
 ```
 
 Linux x86-64 (terminal)
 
 ```sh
-uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-linux_x86_64.whl sambvca-desktop
+uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.1-py3-none-linux_x86_64.whl sambvca-desktop
 ```
 
-[desktop-release]: https://github.com/bgrabbet0/sambvca-desktop/releases/tag/v1.1.0
-[windows-msi]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/SambVca-Desktop-1.1.0-win64.msi
-[windows-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/sambvca_desktop-1.1.0-py3-none-win_amd64.whl
-[mac-arm-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/sambvca_desktop-1.1.0-py3-none-macosx_15_0_arm64.whl
-[mac-intel-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/sambvca_desktop-1.1.0-py3-none-macosx_15_0_x86_64.whl
-[linux-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.0/sambvca_desktop-1.1.0-py3-none-linux_x86_64.whl
+[desktop-release]: https://github.com/bgrabbet0/sambvca-desktop/releases/tag/v1.1.1
+[windows-msi]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/SambVca-Desktop-1.1.1-win64.msi
+[windows-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/sambvca_desktop-1.1.1-py3-none-win_amd64.whl
+[mac-arm-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/sambvca_desktop-1.1.1-py3-none-macosx_15_0_arm64.whl
+[mac-intel-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/sambvca_desktop-1.1.1-py3-none-macosx_15_0_x86_64.whl
+[linux-wheel]: https://github.com/bgrabbet0/sambvca-desktop/releases/download/v1.1.1/sambvca_desktop-1.1.1-py3-none-linux_x86_64.whl
 [uv-install]: https://docs.astral.sh/uv/getting-started/installation/
 
 ### First run
@@ -76,7 +76,9 @@ uvx --managed-python --python 3.13 --from ./sambvca_desktop-1.1.0-py3-none-linux
    file with coordinates in ångströms. In **Molecule**, choose a role and click
    an atom. Ctrl-click adds or removes individual atoms from that group.
    Drag to rotate and use the scroll wheel to zoom. Hover over an atom to see
-   its element, number and coordinates. You can also type atom numbers directly
+   its element, number and coordinates. The molecule viewer uses
+   [Jmol element colours](https://jmol.sourceforge.net/jscolors/). Atom numbers
+   identify individual sites of the same element. You can type atom numbers directly
    or assign selected rows from **Atom coordinates**.
    The sphere center and Z-axis groups define the axis. Choose an off-axis
    group for the XZ-plane. Each group uses the mean coordinates of its atoms.
@@ -159,9 +161,21 @@ install GNU Fortran and run this command from the repository folder.
 uv run --python 3.13 python packaging/desktop/build_wheel.py
 ```
 
-The `Verify Desktop Release` workflow installs each wheel in a fresh
-environment, checks the uv launcher, and runs the MeDuPhos calculation and
-PNG export before making the packages available as workflow artifacts.
+The `Verify Desktop Release` workflow builds the Linux wheel with manylinux
+and auditwheel. On each platform it checks the package metadata, tests
+`uvx sambvca-desktop` against local packages, and verifies Jmol colours,
+the MeDuPhos calculation and PNG export in a fresh installation.
+The public PyPI launch command is pending the first upload. For now, use
+the published GitHub downloads above.
+
+### Preparing a desktop release
+
+Update `VERSION` in `desktop_version.py` and the download links above. Optionally
+add release notes in `packaging/desktop/notes/vX.Y.Z.md`. Commit the changes
+and push a matching `vX.Y.Z` tag. The tag is public immediately. After all
+four platforms pass, the workflow creates a GitHub draft with the Windows
+installer and four wheels. Review the draft and publish it manually.
+Pull requests and manual workflow runs only build and test the packages.
 
 ### Launch the GUI from Python
 

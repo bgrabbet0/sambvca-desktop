@@ -39,9 +39,9 @@ def main():
         data = project / "sambvca_desktop_data"
         data.mkdir()
         (data / "__init__.py").write_text('"""Bundled SambVca engine and example."""\n', encoding="utf-8")
-        for name in ("pyproject.toml", "setup.py"):
+        for name in ("pyproject.toml", "setup.py", "PYPI.md"):
             shutil.copy2(Path(__file__).parent / name, project / name)
-        for name in ("LICENSE", "README.md", *(f"{name}.py" for name in DESKTOP_MODULES)):
+        for name in ("LICENSE", *(f"{name}.py" for name in DESKTOP_MODULES)):
             shutil.copy2(ROOT / name, project / name)
         shutil.copytree(ROOT / "py2sambvca", project / "py2sambvca", ignore=shutil.ignore_patterns("__pycache__"))
         for path in ("test/data/MeDuPhos.xyz", "test/sambvca21.f", "steric-map-tutorial.txt"):
