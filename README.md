@@ -1,5 +1,10 @@
 # SambVca Desktop
 
+[![Latest release](https://img.shields.io/github/v/release/bgrabbet0/sambvca-desktop?label=release&color=17685e)](https://github.com/bgrabbet0/sambvca-desktop/releases/latest)
+[![PyPI version](https://img.shields.io/pypi/v/sambvca-desktop?label=PyPI&color=306998)](https://pypi.org/project/sambvca-desktop/)
+[![Windows, macOS and Linux](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-45566b)](#quick-start)
+[![Tests on main](https://github.com/bgrabbet0/sambvca-desktop/actions/workflows/run_tests.yml/badge.svg?branch=main)](https://github.com/bgrabbet0/sambvca-desktop/actions/workflows/run_tests.yml?query=branch%3Amain)
+
 Open an XYZ structure, choose the orientation in the molecular viewer, and
 calculate buried volumes and steric maps locally. The app includes the
 SambVca Fortran engine and a MeDuPhos example.
